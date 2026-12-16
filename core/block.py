@@ -12,7 +12,10 @@ from typing import Dict, List, Any, Optional
 from datetime import datetime
 import sys
 sys.path.insert(0, '..')
-from phi_chain_core import FibonacciUtils
+try:
+    from .phi_chain_core import FibonacciUtils
+except ImportError:  # Support direct execution of this module.
+    from phi_chain_core import FibonacciUtils
 
 
 class Block:
@@ -73,6 +76,11 @@ class Block:
         Args:
             difficulty: Number of leading zeros required
         """
+        if not isinstance(difficulty, int) or isinstance(difficulty, bool):
+            raise TypeError("difficulty must be an integer")
+        if difficulty < 0 or difficulty > 64:
+            raise ValueError("difficulty must be between 0 and 64")
+
         target = "0" * difficulty
         while self.hash[:difficulty] != target:
             self.nonce += 1
