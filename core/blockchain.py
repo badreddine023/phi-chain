@@ -16,9 +16,9 @@ Performance Improvements:
 
 from typing import List, Dict, Any, Optional, Set
 from .block import Block, GenesisBlock
-import sys
-sys.path.insert(0, '..')
-from phi_chain_core import FibonacciUtils
+from .phi_chain_core import FibonacciUtils
+import math
+import numbers
 
 
 class BlockchainOptimized:
@@ -181,12 +181,23 @@ class BlockchainOptimized:
         Returns:
             True if the transaction is valid, False otherwise
         """
+        if not isinstance(transaction, dict):
+            return False
+
         # Optimization: Use set operations for O(1) field lookup
         if not self._REQUIRED_TRANSACTION_FIELDS.issubset(transaction.keys()):
             return False
         
-        # Check that amount is positive
-        if transaction["amount"] <= 0:
+        if (not isinstance(transaction["from"], str) or not transaction["from"].strip()
+                or not isinstance(transaction["to"], str) or not transaction["to"].strip()):
+            return False
+        amount = transaction["amount"]
+        timestamp = transaction["timestamp"]
+        if (not isinstance(amount, numbers.Real) or isinstance(amount, bool)
+                or not math.isfinite(amount) or amount <= 0):
+            return False
+        if (not isinstance(timestamp, numbers.Real) or isinstance(timestamp, bool)
+                or not math.isfinite(timestamp)):
             return False
         
         return True
@@ -261,6 +272,7 @@ class BlockchainOptimized:
         
         # Optimization: Cache the result
         self._balance_cache[address] = balance
+        self._cache_valid = True
         return balance
     
     def is_chain_valid(self) -> bool:
@@ -276,13 +288,24 @@ class BlockchainOptimized:
         Returns:
             True if the chain is valid, False otherwise
         """
-        # Optimization: Only validate new blocks since last validation
-        for i in range(self._last_validated_index + 1, len(self.chain)):
+        if not self.chain or not isinstance(self.chain[0], GenesisBlock):
+            return False
+        genesis = self.chain[0]
+        if (genesis.index != 0 or genesis.previous_hash != "0" * 64
+                or genesis.hash != genesis.calculate_hash()):
+            return False
+
+        # Blocks are mutable Python objects, so validate every block rather than
+        # trusting a prior cache entry after callers may have changed a block.
+        for i in range(1, len(self.chain)):
             current_block = self.chain[i]
             previous_block = self.chain[i - 1]
             
             # Check current block's hash
             if current_block.hash != current_block.calculate_hash():
+                return False
+
+            if current_block.index != i:
                 return False
             
             # Check link to previous block

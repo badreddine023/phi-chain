@@ -54,6 +54,32 @@ Each address contains a **Mathematical Identity** (derived from $\Phi$), a **Gol
 
 ## 🚀 Getting Started: Join the Mathematical Revolution
 
+### Local MVP (bounded scope)
+
+The repository currently provides a small, in-memory Python ledger for local
+experimentation. The completion milestone for this branch is deliberately
+limited to a runnable single-node path: validated transaction dictionaries,
+SHA-256-linked blocks with bounded proof-of-work difficulty, balance queries,
+and tamper detection. It does **not** implement a production blockchain,
+networking, authenticated signatures, persistent storage, or a security
+guarantee. The Fibonacci and golden-ratio values are educational parameters,
+not security primitives.
+
+Run the focused MVP tests from the repository root:
+
+```bash
+python3 -m unittest tests.test_local_mvp -v
+```
+
+Run a small local demo:
+
+```bash
+python3 -m core.blockchain_optimized
+```
+
+The optimized implementation is in `core/blockchain_optimized.py`; its
+compatibility twin is retained at `core/blockchain.py`.
+
 ### For Mathematicians
 
 Explore the pure mathematical underpinnings of our ledger:
