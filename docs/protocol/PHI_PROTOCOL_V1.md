@@ -440,3 +440,55 @@ The migration is staged:
 6. Retire Python from production node and wallet paths after the compiled implementation reaches the required conformance level.
 
 The compiled node must not copy undocumented behavior from the experimental Python modules. Any behavior that affects interoperability belongs in this specification first.
+
+## 19. Testnet before mainnet
+
+The repository is not mainnet-ready. A mainnet release requires this order:
+
+1. unit and property tests;
+2. a local multi-process network;
+3. a public testnet;
+4. at least two independently written node implementations;
+5. a long-running adversarial testnet;
+6. a reproducible genesis build;
+7. independent security and cryptography audits;
+8. mainnet release.
+
+The canonical genesis timestamp, genesis schema, hash derivation, and CI artifact verification are launch blockers. They must be deterministic and independently reproduced before a public network is announced.
+
+## 20. Versioned delivery roadmap
+
+Each milestone has one purpose and one release gate. Work from a later milestone must not be presented as evidence that an earlier gate has passed.
+
+| Milestone | Deliverable | Exit gate |
+| --- | --- | --- |
+| M0 — Protocol freeze | Freeze v1 schemas, domains, parameters, and test vectors | Two independent parsers agree on all published vectors |
+| M1 — Account model | Implement accounts, nonces, balance rules, and supply invariants | State-transition vectors pass, including overflow and replay rejection |
+| M2 — Signatures and wallet | Implement Ed25519 keys, addresses, signing, verification, and secure key storage | Address and signature vectors pass without key material in logs or APIs |
+| M3 — Persistent node database | Implement indexed blocks, durable state, atomic writes, rollback, recovery, and migrations | Crash and reindex tests restore the same state root |
+| M4 — P2P protocol | Implement authenticated transport, discovery, handshake, inventory, propagation, and synchronization | Deterministic multi-process network passes timeout, ban, and sync tests |
+| M5 — Independent consensus | Implement validation, PoW, difficulty, fork choice, orphan handling, checkpoints, and reorganization | Independent implementation agrees on valid and invalid chain fixtures |
+| M6 — Testnet | Run a local network followed by a public testnet | Testnet runs for the defined observation period without unresolved consensus faults |
+| M7 — Security audits | Complete cryptography, wallet, genesis, network, storage, and dependency reviews | Findings are resolved or explicitly accepted by maintainers |
+| M8 — Mainnet | Reproduce genesis and publish the release artifacts | All launch gates pass and the mainnet change record is approved |
+
+## 21. Required CI gates
+
+The CI pipeline must enforce these checks before a milestone can advance:
+
+- every supported test suite, with legacy suites either repaired or explicitly isolated;
+- Markdown and documentation consistency;
+- deterministic genesis generation and hash verification;
+- address encoding and validation vectors;
+- transaction encoding and state-transition vectors;
+- Ed25519 signature generation and verification vectors;
+- Merkle root and proof vectors;
+- canonical block serialization vectors;
+- fork choice and chain reorganization fixtures;
+- orphan block and checkpoint behavior;
+- multi-process P2P synchronization and timeout tests;
+- crash recovery, reindexing, migration, and corruption-detection tests;
+- dependency lock, reproducible build, static analysis, secret scan, and dynamic analysis;
+- CI artifact checksum and provenance verification.
+
+The repository currently has active documentation validation, focused MVP tests, Python compilation, formatting, static analysis, dependency-audit, CodeQL, and immutable-action checks. The genesis, address, transaction, signature, Merkle, block-serialization, reorganization, P2P, and storage gates become mandatory as their corresponding milestones are implemented. They must not be represented as passing before their vectors and fixtures exist.
