@@ -10,6 +10,10 @@ The merged implementation provides a bounded local MVP. The primary path is `cor
 
 The repository also contains experimental modules, research notes, web pages, deployment manifests, and older protocol code. Those files are not evidence that the project currently provides a production network.
 
+The supported scope is frozen in the [M0 local MVP protocol](docs/protocol/M0_LOCAL_MVP.md). The README and that protocol are the reliable description of the working implementation. Other protocol, wallet, P2P, consensus, and deployment documents describe research or future work until their behavior is implemented and covered by tests.
+
+Fibonacci and Golden Ratio values may remain experimental block parameters or future fee research. They do not replace signatures, deterministic validation, distributed consensus, or economic controls.
+
 ## Key capabilities
 
 The local MVP can:
