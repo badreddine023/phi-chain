@@ -1,0 +1,16 @@
+{
+  "name": "ed25519-rfc8032-public-key",
+  "network_id": "phi-local-v0.1",
+  "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "account_id_hex": "2c7b4a16744467b4886fb9eb8b3f5173ea0bf98b97ccaea0a7c69f1cbaf8aa95",
+  "address": "phi0193a559n5g3nmfzr0h84ck063w04qh7vtjlx2ag98c603ewhc422sc8j7km",
+  "valid_variants": [
+    "phi0193a559n5g3nmfzr0h84ck063w04qh7vtjlx2ag98c603ewhc422sc8j7km",
+    "PHI0193A559N5G3NMFZR0H84CK063W04QH7VTJLX2AG98C603EWHC422SC8J7KM"
+  ],
+  "invalid_variants": [
+    "phi0193a559n5g3nmfzr0h84ck063w04qh7vtjlx2ag98c603ewhc422sc8j7kq",
+    "phi193a559n5g3nmfzr0h84ck063w04qh7vtjlx2ag98c603ewhc422sc8j7km",
+    "phi1193a559n5g3nmfzr0h84ck063w04qh7vtjlx2ag98c603ewhc422sc8j7km"
+  ]
+}
