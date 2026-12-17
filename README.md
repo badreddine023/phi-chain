@@ -5,6 +5,17 @@
 Φ-Chain is a Python prototype for experimenting with a small, single-node blockchain ledger. The supported MVP runs in memory inside one process. It is intended for local development and tests, not for operating a live network or holding real assets.
 
 ## Status
+## ⚠️ Security Status: NOT PRODUCTION-READY
+
+This is a local MVP / research prototype. It has:
+- NO distributed consensus
+- NO peer-to-peer networking
+- NO authenticated transaction signatures
+- NO persistent storage
+- NO production security review
+
+Do NOT use as a live blockchain, wallet backend, payment system,
+or source of financial truth.
 
 The merged implementation provides a bounded local MVP. The primary path is `core.blockchain_optimized.BlockchainOptimized`, exercised by `tests/test_local_mvp.py`.
 
