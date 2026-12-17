@@ -1,0 +1,181 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_full_legacy_suite:
+        description: Run the known legacy test suite in addition to the supported MVP suite
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+
+jobs:
+  metadata:
+    name: Resolve project metadata
+    runs-on: ubuntu-latest
+    outputs:
+      python-versions: ${{ steps.metadata.outputs.python-versions }}
+      project-version: ${{ steps.metadata.outputs.project-version }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Resolve metadata
+        id: metadata
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import pathlib
+          import tomllib
+          data = tomllib.loads(pathlib.Path('pyproject.toml').read_text())
+          print('python-versions=["3.11", "3.12", "3.13"]')
+          print('project-version=' + data.get('project', {}).get('version', '0.0.0'))
+          PY
+
+  quality:
+    name: Static validation
+    needs: metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install project
+        run: python -m pip install --upgrade pip && python -m pip install -e .
+      - name: Compile Python sources
+        run: python -m compileall -q core tools tests/test_local_mvp.py
+      - name: Check tracked-file whitespace
+        run: git diff --check
+      - name: Validate TOML and lockfile presence
+        run: |
+          python - <<'PY'
+          import pathlib, tomllib
+          tomllib.loads(pathlib.Path('pyproject.toml').read_text())
+          assert pathlib.Path('uv.lock').exists(), 'uv.lock is missing'
+          print('Project metadata and lockfile are valid.')
+          PY
+
+  tests:
+    name: MVP tests / Python ${{ matrix.python-version }}
+    needs: metadata
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install project and test tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . coverage
+      - name: Run supported local MVP tests
+        run: |
+          python -m coverage run --source=core -m unittest tests.test_local_mvp -v
+          python -m coverage report --fail-under=80
+          python -m coverage xml -o coverage-${{ matrix.python-version }}.xml
+      - name: Run optimized-chain smoke demo
+        run: python -m core.blockchain_optimized
+      - name: Upload coverage report
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: coverage-${{ matrix.python-version }}.xml
+          if-no-files-found: error
+      - name: Run legacy suite when explicitly requested
+        if: github.event_name == 'workflow_dispatch' && inputs.run_full_legacy_suite == true
+        run: python -m unittest discover -s tests -v
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install audit tooling
+        run: python -m pip install --upgrade pip pip-audit
+      - name: Audit declared Python dependencies
+        run: pip-audit --project pyproject.toml --format=json --output pip-audit.json
+      - name: Upload dependency audit
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: pip-audit
+          path: pip-audit.json
+          if-no-files-found: warn
+
+  codeql:
+    name: CodeQL analysis
+    needs: quality
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:${{ matrix.language }}
+
+  package:
+    name: Package source artifact
+    needs: [quality, tests, dependency-audit, codeql]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Create source archive
+        run: git archive --format=tar.gz --output=phi-chain-${GITHUB_SHA}.tar.gz HEAD
+      - name: Upload source archive
+        uses: actions/upload-artifact@v6
+        with:
+          name: phi-chain-source-${{ github.sha }}
+          path: phi-chain-${{ github.sha }}.tar.gz
+          retention-days: 30
