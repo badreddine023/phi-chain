@@ -33,7 +33,7 @@ jobs:
       project-version: ${{ steps.metadata.outputs.project-version }}
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Resolve metadata
         id: metadata
         shell: bash
@@ -53,9 +53,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
@@ -84,9 +84,9 @@ jobs:
         python-version: ['3.11', '3.12', '3.13']
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -103,7 +103,7 @@ jobs:
         run: python -m core.blockchain_optimized
       - name: Upload coverage report
         if: always() && matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-${{ matrix.python-version }}
           path: coverage-${{ matrix.python-version }}.xml
@@ -117,9 +117,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
@@ -129,7 +129,7 @@ jobs:
         run: pip-audit --project pyproject.toml --format=json --output pip-audit.json
       - name: Upload dependency audit
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: pip-audit
           path: pip-audit.json
@@ -149,7 +149,7 @@ jobs:
         language: [python, javascript-typescript]
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
         with:
@@ -168,13 +168,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Create source archive
         run: git archive --format=tar.gz --output=phi-chain-${GITHUB_SHA}.tar.gz HEAD
       - name: Upload source archive
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: phi-chain-source-${{ github.sha }}
           path: phi-chain-${{ github.sha }}.tar.gz
