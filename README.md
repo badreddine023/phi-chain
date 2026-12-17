@@ -1,5 +1,7 @@
 # Φ-Chain
 
+[![Documentation validation](https://github.com/badreddine023/phi-chain/actions/workflows/documentation.yml/badge.svg?branch=main)](https://github.com/badreddine023/phi-chain/actions/workflows/documentation.yml)
+
 Φ-Chain is a Python prototype for experimenting with a small, single-node blockchain ledger. The supported MVP runs in memory inside one process. It is intended for local development and tests, not for operating a live network or holding real assets.
 
 ## Status
