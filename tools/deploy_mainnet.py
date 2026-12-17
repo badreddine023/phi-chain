@@ -10,7 +10,6 @@ This script initializes and deploys the Φ-Chain Mainnet with:
 """
 
 import json
-import os
 import sys
 from pathlib import Path
 from datetime import datetime
@@ -283,11 +282,8 @@ wait
 """
         
         startup_file = self.deployment_dir / "startup.sh"
-        with open(startup_file, 'w') as f:
+        with open(startup_file, 'w', encoding='utf-8') as f:
             f.write(startup_script)
-        
-        # Make executable
-        os.chmod(startup_file, 0o755)
         
         print(f"✅ Startup Script Generated:")
         print(f"   Saved to: {startup_file}")
