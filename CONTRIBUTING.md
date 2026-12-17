@@ -157,11 +157,11 @@ By contributing to the Φ-Chain, you pledge to uphold the following principles:
 
 ## 📚 Resources
 
-- **[WHITEPAPER.md](./WHITEPAPER.md)**: The comprehensive philosophical and technical treatise
+- **[WHITEPAPER.md](./docs/guides/WHITEPAPER.md)**: The comprehensive philosophical and technical treatise
 - **[README.md](./README.md)**: High-intelligence architectural overview
-- **[phi_chain_core.py](./phi_chain_core.py)**: The mathematical foundation
-- **[reversible_phi_core.py](./reversible_phi_core.py)**: Bidirectional Fibonacci implementation
-- **[phi_chain_integration.py](./phi_chain_integration.py)**: Unified architecture
+- **[phi_chain_core.py](./core/phi_chain_core.py)**: The mathematical foundation
+- **[reversible_phi_core.py](./core/reversible_phi_core.py)**: Bidirectional Fibonacci implementation
+- **[phi_chain_integration.py](./core/phi_chain_integration.py)**: Unified architecture
 
 ## 🤝 Community
 

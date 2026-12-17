@@ -100,7 +100,7 @@ Provides unified state management and comprehensive access to all network state 
 ### 6. Zero-Knowledge Proofs
 Enables privacy-preserving transactions and smart contract execution while maintaining full auditability.
 
-For detailed information on each system, see [UNIVERSAL_LANGUAGE.md](docs/UNIVERSAL_LANGUAGE.md).
+For detailed information on each system, see [UNIVERSAL_LANGUAGE.md](../UNIVERSAL_LANGUAGE.md).
 
 ---
 
@@ -201,10 +201,10 @@ Future versions will support cross-chain bridges, enabling Φ-Chain to integrate
 
 For detailed technical information on specific components, refer to:
 
-- **[Comprehensive System Overview](docs/SYSTEM_OVERVIEW.md)** - Detailed integration layer documentation
-- **[Universal Language Framework](docs/UNIVERSAL_LANGUAGE.md)** - Complete guide to all six systems
-- **[Architecture Documentation](docs/phi_chain_architecture.md)** - Deep technical dive
-- **[Web4 Manifesto](docs/WEB4_MANIFESTO.md)** - Vision and strategy
+- **[Comprehensive System Overview](SYSTEM_OVERVIEW.md)** - Detailed integration layer documentation
+- **[Universal Language Framework](../UNIVERSAL_LANGUAGE.md)** - Complete guide to all six systems
+- **[Architecture Documentation](../phi_chain_architecture.md)** - Deep technical dive
+- **[Web4 Manifesto](../WEB4_MANIFESTO.md)** - Vision and strategy
 - **[Whitepaper](WHITEPAPER.md)** - Academic treatment of concepts
 
 ---

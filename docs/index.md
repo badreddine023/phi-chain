@@ -5,7 +5,7 @@ Welcome to the official documentation for the Φ-Chain.
 This is a placeholder page. The full documentation will be integrated here soon.
 
 ## Navigation
-*   [Whitepaper](../WHITEPAPER.md)
+*   [Whitepaper](guides/WHITEPAPER.md)
 *   [Advanced Git Commands Guide](guides/ADVANCED_GIT_COMMANDS.md)
-*   [Core Concepts](core-concepts.md) (Placeholder)
-*   [API Reference](api-reference.md) (Placeholder)
+*   [Core Concepts](guides/SYSTEM_OVERVIEW.md)
+*   [API Reference](API_ARSENAL.md)

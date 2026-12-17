@@ -14,7 +14,7 @@
 3. [Infrastructure Setup](#infrastructure-setup)
 4. [Deployment Procedures](#deployment-procedures)
 5. [Post-Deployment Validation](#post-deployment-validation)
-6. [Operations & Maintenance](#operations--maintenance)
+6. [Operations & Maintenance](#operations-maintenance)
 7. [Troubleshooting](#troubleshooting)
 8. [Appendices](#appendices)
 
