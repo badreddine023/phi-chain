@@ -24,8 +24,8 @@ matplotlib>=3.11.2     # رسم بياني (للمخططات) - OPTIONAL
 # أدوات مساعدة
 click>=8.5.1           # واجهة سطر أوامر - OPTIONAL
 rich>=15.0.0           # إخراج ملون في الطرفية - OPTIONAL
-tqdm>=4.70.1           # أشرطة تقدم - OPTIONAL
+tqdm>=4.70.2           # أشرطة تقدم - OPTIONAL
 
 # التوثيق
 sphinx>=9.0.4          # توليد وثائق
-myst-parser>=5.2.0     # دعم Markdown في Sphinx
+myst-parser>=5.2.1     # دعم Markdown في Sphinx
